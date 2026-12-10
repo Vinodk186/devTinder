@@ -4,6 +4,7 @@ const app = express();
 
 // app.use("/route", rH1, [rH2, rH3], rH4, rH5)
 
+//Seperate route handlers
 app.use(
     "/user",
     (req, res, next) => {
@@ -11,26 +12,15 @@ app.use(
         console.log("Handling the route user 1!!");
         // res.send("1st Response!!");
         next();
-    },
+    }
+);
+
+app.use(
+    "/user",
     (req, res, next) => {
         //Route Handler 2
-        console.log("Handling the route user 2!!");
+        console.log("Handling the route user 1!!");
         res.send("2nd Response!!");
-    },
-    (req, res, next) => {
-        //Route Handler 3
-        console.log("Handling the route user 3!!");
-        res.send("3rd Response!!");
-    },
-    (req, res, next) => {
-        //Route Handler 4
-        console.log("Handling the route user 4!!");
-        res.send("4th Response!!");
-    },
-    (req, res, next) => {
-        //Route Handler 5
-        console.log("Handling the route user 5!!");
-        res.send("5th Response!!");
     }
 );
 
