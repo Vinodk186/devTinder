@@ -2,23 +2,38 @@ const express = require("express");
 
 const app = express();
 
-const {adminAuth, userAuth} = require("./middlewares/auth")
+app.get("/getUserData", (req, res) => {
+    // Logic of DB call and get user data
 
-//Handle Auth Middleware for all GET, POST, ..... requests
-app.use("/admin", adminAuth);
-// app.use("/user", userAuth);
-
-app.get("/user", userAuth, (req, res) => {
-    res.send("user data sent");
+    throw new Error("dvdzhjf")
+    res.send("User data sent");
 })
 
-app.get("/admin/getAllData", (req, res) => {
-    res.send("All Data Sent");
-})
+//wild card error handling using app.use
+app.use("/", (err, req, res, next) => {
+    if(err){
+        // Log your error
+        res.status(500).send("something went wrong");
+    }
+});
 
-app.get("/admin/deleteUser", (req, res) => {
-    res.send("Deleted a user");
-})
+// const {adminAuth, userAuth} = require("./middlewares/auth")
+
+// //Handle Auth Middleware for all GET, POST, ..... requests
+// app.use("/admin", adminAuth);
+// // app.use("/user", userAuth);
+
+// app.get("/user", userAuth, (req, res) => {
+//     res.send("user data sent");
+// })
+
+// app.get("/admin/getAllData", (req, res) => {
+//     res.send("All Data Sent");
+// })
+
+// app.get("/admin/deleteUser", (req, res) => {
+//     res.send("Deleted a user");
+// })
 
 /*
 app.get("/user/:userId/:name/:password", (req, res)=>{
