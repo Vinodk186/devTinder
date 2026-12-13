@@ -51,7 +51,7 @@ app.post("/login", async (req, res) => {
         if (isPasswordValid) {
 
             //create a JWT token
-            const token = await jwt.sign({ _id: user._id }, "DEV@Tinder$790");
+            const token = await jwt.sign({ _id: user._id }, "DEV@Tinder$790", {expiresIn: "7d"});
 
             //Add the token to cookie and send the response back to the user
             res.cookie("token", token)
