@@ -1,7 +1,8 @@
 const express = require("express");
 const profileRouter = express.Router();
+const bcrypt = require("bcrypt");
 
-const { validateEditProfileData } = require("../utils/validation");
+const { validateEditProfileData, validateUpdatedPassword } = require("../utils/validation");
 
 const {userAuth} = require("../middlewares/auth");
 
@@ -35,6 +36,28 @@ profileRouter.patch("/profile/edit", userAuth, async (req, res) => {
         
     } catch(err){
         res.status(400).send("ERROR: " + err.message);
+    }
+})
+
+//Forgot password
+profileRouter.patch("/profile/password", userAuth, async (req, res) => {
+    try {
+        validateUpdatedPassword(req);
+        const { password } = req.body;
+        const loggedInUser = req.user;
+        //Encrypt the password
+        const passwordHash = await bcrypt.hash(password, 10);
+        loggedInUser.password = passwordHash;
+        await loggedInUser.save();
+        // res.cookie("token", null, {
+        //     expires: new Date(Date.now())
+        // })
+        res.json({
+            message: `${loggedInUser.firstName} your password updated Successfully`,
+            data: loggedInUser
+        });
+    } catch (err) {
+        res.status(400).send("Error: " + err.message);
     }
 })
 

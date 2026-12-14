@@ -34,7 +34,15 @@ const validateEditProfileData = (req) => {
     return isEditAllowed;
 }
 
+const validateUpdatedPassword = (req) => {
+    const { password } = req.body;
+    if(!validator.isStrongPassword(password)){
+        throw new Error("Please enter a strong password!!")
+    }
+}
+
 module.exports = {
     validateSignUpData,
-    validateEditProfileData
+    validateEditProfileData,
+    validateUpdatedPassword
 }
