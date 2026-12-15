@@ -68,7 +68,12 @@ userRouter.get("/user/feed", userAuth, async (req, res) => {
         //3. already send the connection request
 
         const loggedInUser = req.user;
+        const page = parseInt(req.query.page) || 1;
+        let limit = parseInt(req.query.limit) || 10;
+        limit = limit > 50 ? 50 : limit;
 
+        const skip = (page-1)*limit;
+        
         //Find all the connection request(sent + received)
         const connectionRequest = await ConnectionRequest.find({
             $or:[
@@ -88,7 +93,9 @@ userRouter.get("/user/feed", userAuth, async (req, res) => {
                 { _id: {$nin: Array.from(hideUsersFromFeed)} },
                 { _id: { $ne: loggedInUser._id } }
             ]
-        }).select(USER_SAFE_DATA);
+        })
+        .select(USER_SAFE_DATA)
+        .skip(skip).limit(limit);   //add pagination
 
         res.send(users)
     }catch(err){
