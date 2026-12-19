@@ -23,8 +23,16 @@ authRouter.post("/signup", async (req, res) => {
             password: passwordHash
         });
 
-        await user.save();
-        res.send("User Added successfully")
+        const savedUser = await user.save();
+
+        const token = await user.getJWT();
+
+        //Add the token to cookie and send the response back to the user
+        res.cookie("token", token, {
+            expires: new Date(Date.now() + 8 * 3600000) //cookie expires after 8 hours from current time
+        });
+
+        res.json({message: "User Added successfully!", data: savedUser});
     } catch (err) {
         res.status(400).send("ERROR : " + err.message)
     }
