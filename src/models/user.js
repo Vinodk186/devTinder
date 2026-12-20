@@ -77,7 +77,7 @@ userSchema.methods.getJWT = async function(){
     //never use arrow function here
 
     const user = this; //here this refers to user
-    const token = await jwt.sign({ _id: user._id }, "DEV@Tinder$790", {expiresIn: "7d"});
+    const token = await jwt.sign({ _id: user._id }, process.env.JWT_SECRET, {expiresIn: "7d"});
 
     return token;
 }

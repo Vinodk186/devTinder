@@ -7,7 +7,7 @@ const mongoose = require('mongoose');
 
 const connectDB = async () => {
     await mongoose.connect(
-        "mongodb+srv://vinodaecec_db_user:EMkoT8Cy6UBujE42@namastenode.ex5cgm3.mongodb.net/devTinder"
+        process.env.DB_CONNECTION_SECRET
     );
 };
 
