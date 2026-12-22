@@ -3,7 +3,9 @@ const connectDB = require("./config/database");
 const app = express();
 const cookieParser = require("cookie-parser");
 var cors = require('cors');
+
 require('dotenv').config();
+require("./utils/cronjob");
 
 // Adds headers: Access-Control-Allow-Origin: *
 app.use(cors({
